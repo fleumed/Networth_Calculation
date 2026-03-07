@@ -1,279 +1,174 @@
 <!DOCTYPE html>
 <html>
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Net Worth Calculator — Mission Civilian</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Net Worth Calculator</title>
+
 <style>
-:root{
---bg:#f4f6f8;
---card:#fff;
---muted:#6b7280;
---accent:#3b82f6;
---shadow: 0 8px 30px rgba(15,23,42,0.06);
---maxw:900px;
---pad:18px;
---round:10px;
-}
-html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Arial; background:var(--bg); color:#111827}
-.wrap{max-width:var(--maxw);margin:26px auto;padding:12px;}
-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-h1{font-size:20px;margin:0}
-.grid {
-display:grid;
-grid-template-columns: 1fr;
-gap:14px;
-}
-@media(min-width:900px){
-.grid{grid-template-columns: 1fr 320px;}
+
+body{
+font-family: Arial;
+background:#f4f6f8;
 }
 
-.panel{
-background:var(--card); padding:var(--pad); border-radius:var(--round);
-box-shadow:var(--shadow);
+.container{
+max-width:800px;
+margin:40px auto;
+background:white;
+padding:25px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
 }
-.section-title{font-weight:700;margin-bottom:8px}
-.row{display:flex;gap:10px;align-items:center;margin-bottom:8px}
-.row label{min-width:150px;color:var(--muted);font-size:14px}
-.row input[type="number"], .row input[type="text"]{
-flex:1;padding:8px;border:1px solid #e6e9ee;border-radius:8px;font-size:14px;
+
+h2{
+text-align:center;
+margin-bottom:20px;
 }
-.subtotal{display:flex;justify-content:space-between;padding:8px 10px;background:#fbfbfe;border-radius:8px;margin-top:6px}
-.totals{display:flex;flex-direction:column;gap:8px}
-.big {
-font-size:18px;font-weight:700;
+
+h3{
+margin-top:25px;
+border-bottom:1px solid #ddd;
+padding-bottom:5px;
 }
-.muted{color:var(--muted)}
-.controls{display:flex;gap:8px;flex-wrap:wrap}
-button{background:var(--accent);color:#fff;border:none;padding:10px 12px;border-radius:8px;cursor:pointer}
-button.ghost{background:#fff;color:var(--accent);border:1px solid #dbeafe}
-footer{margin-top:12px;text-align:center;color:var(--muted);font-size:13px}
-.pill{background:#eef2ff;color:#1e3a8a;padding:6px 10px;border-radius:999px;font-weight:600}
-.small{font-size:13px;color:var(--muted)}
-.warning{color:#b91c1c;font-weight:700}
-textarea.snapshot{width:100%;height:140px;margin-top:8px;border-radius:8px;border:1px solid #e6e9ee;padding:8px;font-size:13px}
+
+label{
+display:block;
+margin-top:10px;
+font-weight:bold;
+}
+
+input{
+width:100%;
+padding:8px;
+margin-top:4px;
+}
+
+.results{
+margin-top:25px;
+background:#f0f0f0;
+padding:15px;
+font-weight:bold;
+border-radius:6px;
+}
+
 </style>
 </head>
+
 <body>
-<div class="wrap">
-<header>
-<div>
-<h1>Mission Civilian — Net Worth Calculator</h1>
-<div class="small">Fill the values, see assets, liabilities, and net worth instantly.</div>
-</div>
-<div class="pill">Snapshot ready</div>
-</header>
 
-<div class="grid">
-<!-- Left column: inputs -->
-<div class="panel">
+<div class="container">
 
-<div class="section">
-<div class="section-title">Bank Accounts (checking, savings, HYSA)</div>
-<div class="row"><label>Checking</label><input id="checking" type="number" value="366" oninput="recalc()"></div>
-<div class="row"><label>Savings</label><input id="savings_bank" type="number" value="857" oninput="recalc()"></div>
-<div class="row"><label>HYSA</label><input id="hysa" type="number" value="1990" oninput="recalc()"></div>
-<div class="row"><label>Business / Other bank</label><input id="business" type="number" value="0" oninput="recalc()"></div>
-</div>
+<h2>Net Worth Calculator</h2>
 
-<hr/>
+<h3>Bank Accounts</h3>
 
-<div class="section">
-<div class="section-title">Investment Accounts</div>
-<div class="row"><label>Roth TSP</label><input id="tsp" type="number" value="16842" oninput="recalc()"></div>
-<div class="row"><label>Roth IRA</label><input id="roth" type="number" value="6322" oninput="recalc()"></div>
-<div class="row"><label>Brokerage</label><input id="broker" type="number" value="684" oninput="recalc()"></div>
-<div class="row"><label>Crypto</label><input id="crypto" type="number" value="3563" oninput="recalc()"></div>
-</div>
+<label>Checking</label>
+<input id="checking" type="number" oninput="calculate()">
 
-<hr/>
+<label>Savings</label>
+<input id="savings" type="number" oninput="calculate()">
 
-<div class="section">
-<div class="section-title">Other Assets</div>
-<div class="row"><label>Car market value</label><input id="car_value" type="number" value="20025" oninput="recalc()"></div>
-<div class="row"><label>Real estate (current value)</label><input id="real_estate" type="number" value="171000" oninput="recalc()"></div>
-<div class="row"><label>Escrow / other cash</label><input id="escrow" type="number" value="839" oninput="recalc()"></div>
-<div class="row"><label>Life insurance / surrender</label><input id="life" type="number" value="0" oninput="recalc()"></div>
-</div>
+<label>HYSA</label>
+<input id="hysa" type="number" oninput="calculate()">
 
-<hr/>
 
-<div class="section">
-<div class="section-title">Liabilities / Debt</div>
-<div class="row"><label>Mortgage balance</label><input id="mortgage" type="number" value="1377" oninput="recalc()"></div>
-<div class="row"><label>Car loan balance</label><input id="car_loan" type="number" value="20608" oninput="recalc()"></div>
-<div class="row"><label>Credit card balance</label><input id="cc_balance" type="number" value="128" oninput="recalc()"></div>
-<div class="row"><label>Other loans</label><input id="other_loans" type="number" value="0" oninput="recalc()"></div>
-</div>
+<h3>Investment Accounts</h3>
 
-<div style="margin-top:10px" class="small muted">Tip: change any value and totals update instantly. Values prefilled from your handwritten note.</div>
-</div>
+<label>Roth TSP</label>
+<input id="tsp" type="number" oninput="calculate()">
 
-<!-- Right column: summary -->
-<div class="panel">
-<div class="section-title">Summary</div>
+<label>Roth IRA</label>
+<input id="rothira" type="number" oninput="calculate()">
 
-<div class="subtotal"><div>Subtotal — Bank Accounts</div><div id="sub_bank">$0</div></div>
-<div style="height:8px"></div>
-<div class="subtotal"><div>Subtotal — Investment Accounts</div><div id="sub_inv">$0</div></div>
-<div style="height:8px"></div>
-<div class="subtotal"><div>Subtotal — Other Assets</div><div id="sub_other">$0</div></div>
+<label>Brokerage Account</label>
+<input id="brokerage" type="number" oninput="calculate()">
 
-<div style="height:12px"></div>
-<div class="subtotal" style="background:#fff6ed"><div class="muted">Total Assets</div><div class="big" id="total_assets">$0</div></div>
+<label>Crypto Account</label>
+<input id="crypto" type="number" oninput="calculate()">
 
-<div style="height:12px"></div>
-<div class="subtotal"><div>Subtotal — Liabilities</div><div id="total_liab">$0</div></div>
 
-<div style="height:12px"></div>
-<div class="subtotal" style="background:#ecfeff"><div class="muted">NET WORTH</div><div class="big" id="networth">$0</div></div>
+<h3>Other Assets</h3>
 
-<div style="margin-top:12px"></div>
+<label>Car Value</label>
+<input id="car" type="number" oninput="calculate()">
 
-<div class="controls">
-<button onclick="downloadJSON()">Save snapshot (JSON)</button>
-<button class="ghost" onclick="exportCSV()">Export CSV</button>
-<button class="ghost" onclick="copySnapshot()">Copy snapshot</button>
+<label>Real Estate Value</label>
+<input id="realestate" type="number" oninput="calculate()">
+
+<label>Escrow Balance</label>
+<input id="escrow" type="number" oninput="calculate()">
+
+<label>Life Insurance Cash Value</label>
+<input id="lifeinsurance" type="number" oninput="calculate()">
+
+
+<h3>Liabilities</h3>
+
+<label>Mortgage Balance</label>
+<input id="mortgage" type="number" oninput="calculate()">
+
+<label>Car Loan Balance</label>
+<input id="carloan" type="number" oninput="calculate()">
+
+<label>Credit Card Balance</label>
+<input id="creditcard" type="number" oninput="calculate()">
+
+<label>Other Loans</label>
+<input id="otherloans" type="number" oninput="calculate()">
+
+
+<div class="results">
+
+<div id="assets">Total Assets: $0</div>
+<div id="debt">Total Debt: $0</div>
+<div id="networth">Net Worth: $0</div>
+
 </div>
 
-<div style="margin-top:12px">
-<div class="small muted">Snapshot JSON (for backup or sharing):</div>
-<textarea id="snap" class="snapshot" readonly></textarea>
-</div>
-
-<div style="margin-top:12px" class="small">
-To publish: save as <code>index.html</code> and upload to GitHub Pages or drag to Netlify. If you want I can give the exact step-by-step again.
-</div>
-</div>
-</div>
-
-<footer>Built for mission-critical clarity. Tidy numbers, less anxiety.</footer>
 </div>
 
 <script>
-// Utility parse/format
-const $ = id => document.getElementById(id);
-function pf(n){ return Number(n || 0); }
-function toC(n){ return "$" + Number(Math.round(n*100)/100).toLocaleString(); }
 
-function snapshotObject(){
-return {
-date: new Date().toISOString(),
-bank: {
-checking: pf($('checking').value),
-savings: pf($('savings_bank').value),
-hysa: pf($('hysa').value),
-business: pf($('business').value)
-},
-investments: {
-tsp: pf($('tsp').value),
-roth: pf($('roth').value),
-broker: pf($('broker').value),
-crypto: pf($('crypto').value)
-},
-otherAssets: {
-car_value: pf($('car_value').value),
-real_estate: pf($('real_estate').value),
-escrow: pf($('escrow').value),
-life: pf($('life').value)
-},
-liabilities: {
-mortgage: pf($('mortgage').value),
-car_loan: pf($('car_loan').value),
-cc_balance: pf($('cc_balance').value),
-other_loans: pf($('other_loans').value)
-}
-};
+function get(id){
+return parseFloat(document.getElementById(id).value) || 0;
 }
 
-function recalc(){
-const s = snapshotObject();
+function calculate(){
 
-const subBank = s.bank.checking + s.bank.savings + s.bank.hysa + s.bank.business;
-const subInv = s.investments.tsp + s.investments.roth + s.investments.broker + s.investments.crypto;
-const subOther = s.otherAssets.car_value + s.otherAssets.real_estate + s.otherAssets.escrow + s.otherAssets.life;
+let assets =
+get("checking") +
+get("savings") +
+get("hysa") +
+get("tsp") +
+get("rothira") +
+get("brokerage") +
+get("crypto") +
+get("car") +
+get("realestate") +
+get("escrow") +
+get("lifeinsurance");
 
-const totalAssets = subBank + subInv + subOther;
+let debt =
+get("mortgage") +
+get("carloan") +
+get("creditcard") +
+get("otherloans");
 
-const totalLiab = s.liabilities.mortgage + s.liabilities.car_loan + s.liabilities.cc_balance + s.liabilities.other_loans;
+let networth = assets - debt;
 
-const net = totalAssets - totalLiab;
+document.getElementById("assets").innerText =
+"Total Assets: $" + assets.toLocaleString();
 
-$('sub_bank').innerText = toC(subBank);
-$('sub_inv').innerText = toC(subInv);
-$('sub_other').innerText = toC(subOther);
-$('total_assets').innerText = toC(totalAssets);
-$('total_liab').innerText = toC(totalLiab);
-$('networth').innerText = toC(net);
+document.getElementById("debt").innerText =
+"Total Debt: $" + debt.toLocaleString();
 
-// snapshot textarea
-$('snap').value = JSON.stringify({
-snapshot: s,
-totals: {subBank, subInv, subOther, totalAssets, totalLiab, net},
-friendlyTotals: {
-subBank: toC(subBank), subInv: toC(subInv), subOther: toC(subOther),
-totalAssets: toC(totalAssets), totalLiab: toC(totalLiab), net: toC(net)
-}
-}, null, 2);
-}
+document.getElementById("networth").innerText =
+"Net Worth: $" + networth.toLocaleString();
 
-// Download snapshot as JSON
-function downloadJSON(){
-const data = $('snap').value;
-const blob = new Blob([data], {type: 'application/json'});
-const url = URL.createObjectURL(blob);
-const a = document.createElement('a');
-a.href = url;
-a.download = 'networth-snapshot-' + (new Date().toISOString().slice(0,10)) + '.json';
-document.body.appendChild(a); a.click(); a.remove();
-URL.revokeObjectURL(url);
 }
 
-// Export minimal CSV
-function exportCSV(){
-const s = snapshotObject();
-const rows = [
-['section','item','value'],
-['bank','checking',s.bank.checking],
-['bank','savings',s.bank.savings],
-['bank','hysa',s.bank.hysa],
-['bank','business',s.bank.business],
-['investment','tsp',s.investments.tsp],
-['investment','roth',s.investments.roth],
-['investment','broker',s.investments.broker],
-['investment','crypto',s.investments.crypto],
-['other','car_value',s.otherAssets.car_value],
-['other','real_estate',s.otherAssets.real_estate],
-['other','escrow',s.otherAssets.escrow],
-['other','life',s.otherAssets.life],
-['liability','mortgage',s.liabilities.mortgage],
-['liability','car_loan',s.liabilities.car_loan],
-['liability','cc_balance',s.liabilities.cc_balance],
-['liability','other_loans',s.liabilities.other_loans]
-];
-const csv = rows.map(r => r.map(c => `"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
-const blob = new Blob([csv], {type: 'text/csv'});
-const url = URL.createObjectURL(blob);
-const a = document.createElement('a');
-a.href = url; a.download = 'networth.csv'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
-}
-
-// Copy the snapshot textarea to clipboard
-function copySnapshot(){
-$('snap').select();
-document.execCommand('copy');
-alert('Snapshot copied to clipboard. Paste into a message, note, or file.');
-}
-
-// initial calc
-recalc();
-
-// allow pressing enter in number fields to recalc (friendly)
-document.querySelectorAll('input[type=number]').forEach(i=>{
-i.addEventListener('keydown', (e)=>{
-if(e.key === 'Enter'){ e.preventDefault(); recalc(); }
-});
-});
 </script>
+
 </body>
 </html>
