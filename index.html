@@ -73,10 +73,10 @@ border-radius:6px;
 <input id="hysa" type="number" oninput="calculate()">
 
 
-<h3>Investment Accounts</h3>
+<h3>Investment/Retirement Accounts</h3>
 
-<label>Roth TSP</label>
-<input id="tsp" type="number" oninput="calculate()">
+<label>Roth TSP/401K</label>
+<input id="tsp/401k" type="number" oninput="calculate()">
 
 <label>Roth IRA</label>
 <input id="rothira" type="number" oninput="calculate()">
@@ -140,7 +140,7 @@ let assets =
 get("checking") +
 get("savings") +
 get("hysa") +
-get("tsp") +
+get("tsp/401k") +
 get("rothira") +
 get("brokerage") +
 get("crypto") +
@@ -172,3 +172,4 @@ document.getElementById("networth").innerText =
 
 </body>
 </html>
+
